@@ -94,9 +94,9 @@
       color: inherit;
       cursor: pointer;
       font: 600 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
-      opacity: .52;
+      opacity: .56;
     }
-    .language[lang="zh-CN"] span, .language[lang="en"] svg { display: none; }
+    .language[lang="zh-CN"] .en, .language[lang="en"] .zh { display: none; }
     .appearance:not([hidden]), .language:not([hidden]) {
       position: relative;
       display: grid;
@@ -105,13 +105,14 @@
       height: 44px;
       border-radius: 50%;
     }
-    footer {
-      margin-top: auto;
+    body > header {
+      position: absolute;
+      top: calc(8px + env(safe-area-inset-top, 0px));
+      right: calc(12px + env(safe-area-inset-right, 0px));
       display: flex;
-      justify-content: flex-end;
-      padding: 0 calc(12px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) 0;
     }
-    footer select {
+    @media (max-width: 980px) { body > main { margin-top: calc(64px + env(safe-area-inset-top, 0px)); } }
+    header select {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -120,7 +121,7 @@
       cursor: pointer;
       font-size: 16px;
     }
-    .appearance svg { opacity: .52; pointer-events: none; }
+    .appearance svg { opacity: .56; pointer-events: none; }
     .language:hover, .language:focus-visible, .appearance:hover svg, .appearance:focus-within svg { opacity: 1; }
     .language:focus-visible, .appearance:focus-within { outline: 1px solid currentColor; outline-offset: -5px; }
     .appearance svg > g { display: none; }
@@ -167,7 +168,7 @@
       :is(nav, .links) a::after { content: ""; position: absolute; inset: -6px 0; }
     }
     @media print {
-      nav, footer { display: none; }
+      nav, body > header { display: none; }
       main { margin: 0; padding: 0; max-width: none; }
       body { background: white; color: black; }
       article { break-inside: avoid; }
@@ -181,8 +182,31 @@ html[data-theme=dark] .rex .day{display:none}html[data-theme=dark] .rex .night{d
 @media(max-width:855px){.mark{left:15px}article:has(.mark) .line,article:has(.mark) .meta{margin-left:44px}}
 @media(max-width:710px){article:has(.mark) .line{flex-direction:column;gap:3px}.place{display:inline;margin-left:14px}.date{white-space:normal}.mark{top:14px}}
 @media(max-width:380px){.place{display:block;text-align:left;margin:0}}
-</style></head>
+    .subtitle { margin-inline-start: 6px; font-size: 14px; font-weight: 400; letter-spacing: normal; opacity: .76; }
+    .resources { display: flex; flex-wrap: wrap; gap: 16px; }
+    .resources a { position: relative; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; }
+    .resources svg { opacity: .75; }
+    @media (pointer: coarse), (max-width: 620px) {
+      .resources a::after { content: ""; position: absolute; inset: -9px -7px; }
+      .subtitle { display: block; margin: 3px 0 0; }
+    }
+  </style></head>
 <body>
+  <header>
+    <button class="language" type="button" hidden><svg class="zh" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16V6.5h17V16M3.5 14.5h17M12 1.8v20.4"/></svg><svg class="en" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5H2.5v13H9M2.5 12h5.6M13.5 18.5v-13l8 13v-13"/></svg></button>
+    <label class="appearance" hidden>
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <g class="system"><rect x="2" y="4" width="20" height="13.5" rx="2"/><path d="M12 17.5V21M8 21h8"/></g>
+        <g class="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+        <g class="dark"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></g>
+      </svg>
+      <select aria-label="Appearance" title="Appearance">
+        <option data-zh="浅色" value="light">Light</option>
+        <option data-zh="深色" value="dark">Dark</option>
+        <option data-zh="跟随系统" value="system" selected>System</option>
+      </select>
+    </label>
+  </header>
   <main>
     <nav aria-label="Resume">
       <a href="/"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-zh="主页">Home</span></a>
@@ -193,8 +217,8 @@ html[data-theme=dark] .rex .day{display:none}html[data-theme=dark] .rex .night{d
       <div class="links">
         <a href="mailto:hengjinz@cs.cmu.edu"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><rect x="1" y="3.5" width="22" height="17" rx="3.5" fill="#3887cd"/><path d="m3 6 9 7 9-7" stroke="white" stroke-width="1.8" stroke-linejoin="round" fill="none"/></svg>hengjinz@cs.cmu.edu</a>
         <div class="social">
-          <a href="https://github.com/ZhuHengjin"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path fill="var(--github, #181717)" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.78-.25.78-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.15c0 .3.2.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub</a>
-          <a href="https://www.linkedin.com/in/hengjinzhu"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path fill="var(--linkedin, #0a66c2)" fill-rule="evenodd" d="M3.5 1.5h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2ZM6.55 4.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM5 9.3v10h3.1v-10Zm5 0v10h3.1v-5c0-1.45.47-2.42 1.86-2.42 1.43 0 1.54 1.22 1.54 2.49v4.93h3.1v-5.54c0-2.66-.53-4.69-3.64-4.69-1.45 0-2.44.79-2.86 1.55h-.04V9.3Z"/></svg><span class="bilingual"><span lang="en">LinkedIn</span><span lang="zh-CN">领英</span></span></a>
+          <a target="_blank" rel="noopener noreferrer" href="https://github.com/ZhuHengjin"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path fill="var(--github, #181717)" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.78-.25.78-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.15c0 .3.2.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/hengjinzhu"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path fill="var(--linkedin, #0a66c2)" fill-rule="evenodd" d="M3.5 1.5h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2ZM6.55 4.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM5 9.3v10h3.1v-10Zm5 0v10h3.1v-5c0-1.45.47-2.42 1.86-2.42 1.43 0 1.54 1.22 1.54 2.49v4.93h3.1v-5.54c0-2.66-.53-4.69-3.64-4.69-1.45 0-2.44.79-2.86 1.55h-.04V9.3Z"/></svg><span class="bilingual"><span lang="en">LinkedIn</span><span lang="zh-CN">领英</span></span></a>
         </div>
       </div>
     </header>
@@ -219,16 +243,17 @@ html[data-theme=dark] .rex .day{display:none}html[data-theme=dark] .rex .night{d
     <h2><span class="bilingual"><span lang="en">Experience</span><span lang="zh-CN">研究与实习经历</span></span></h2>
     <article><span aria-hidden="true" class="mark ri" style="--size:23px"><img alt="" src="marks/ri.png"></span>
       <div class="line"><h3><span class="bilingual"><span lang="en">Robotics Researcher</span><span lang="zh-CN">机器人研究</span></span></h3><span class="date"><span class="bilingual"><span lang="en">May 2026 – Present</span><span lang="zh-CN">2026 年 5 月至今</span></span><span class="place"><span class="bilingual"><span lang="en">Pittsburgh, PA</span><span lang="zh-CN">匹兹堡</span></span></span></span></div>
-      <p class="meta"><span class="bilingual"><span lang="en"><a href="https://icontrol.ri.cmu.edu/">Intelligent Control Lab</a>, CMU Robotics Institute</span><span lang="zh-CN">卡内基梅隆大学机器人研究所<a href="https://icontrol.ri.cmu.edu/">智能控制实验室</a></span></span></p>
-      <p><span class="bilingual"><span lang="en">Built simulation environments in Isaac Sim and BrickSim for Bricksemble Bench, a robotic LEGO assembly system. Helped collect expert trajectories and train manipulation policies.</span><span lang="zh-CN">为机器人乐高拼装系统 Bricksemble Bench 搭建 Isaac Sim 和 BrickSim 仿真环境，参与专家轨迹采集与操作策略训练。</span></span></p>
-      <p><span class="bilingual"><span lang="en">Used intermediate features from CAD-prompted SAM3 to estimate rotation. On synthetic validation images of 104 known CAD models, the share of instances meeting both criteria (mask IoU ≥ 0.7 and rotation error ≤ 10°) rose from 65.9% to 88.5%.</span><span lang="zh-CN">利用以 CAD 模型为提示的 SAM3 中间特征估计旋转角度。在 104 个已知 CAD 模型的合成验证图像上，同时满足掩码 IoU ≥ 0.7 和旋转误差 ≤ 10° 的样本比例从 65.9% 提升至 88.5%。</span></span></p>
-      <p><span class="bilingual"><span lang="en">With simulated hand occlusion, rotation accuracy within 10° rose from 48.2% to 77.3% across 353 instances. It remained at 97.5% on 2,686 unobstructed synthetic test instances.</span><span lang="zh-CN">在 353 个模拟手部遮挡的样本中，旋转误差不超过 10° 的比例从 48.2% 提升至 77.3%，在 2,686 个无遮挡合成测试样本中保持在 97.5%。</span></span></p>
+      <p class="meta"><span class="bilingual"><span lang="en"><a target="_blank" rel="noopener noreferrer" href="https://icontrol.ri.cmu.edu/">Intelligent Control Lab</a>, CMU Robotics Institute</span><span lang="zh-CN">卡内基梅隆大学机器人研究所<a target="_blank" rel="noopener noreferrer" href="https://icontrol.ri.cmu.edu/">智能控制实验室</a></span></span></p>
+      <p><span class="bilingual"><span lang="en">Built Isaac Sim and BrickSim environments for Bricksemble Bench, a robotic LEGO assembly system. Helped collect expert demonstrations and train manipulation policies.</span><span lang="zh-CN">为机器人乐高拼装系统 Bricksemble Bench 搭建 Isaac Sim 和 BrickSim 仿真环境，参与专家轨迹采集与操作策略训练。</span></span></p>
+      <p><span class="bilingual"><span lang="en">Estimated rotation using CAD-prompted SAM3 features. On synthetic validation images of 104 known CAD models, 88.5% of instances met both thresholds (mask IoU ≥ 0.7 and rotation error ≤ 10°), up from 65.9%.</span><span lang="zh-CN">用 CAD 提示的 SAM3 特征估计旋转角度。在 104 个已知 CAD 模型的合成验证图像上，同时满足掩码 IoU ≥ 0.7 和旋转误差 ≤ 10° 的样本比例从 65.9% 提升至 88.5%。</span></span></p>
+      <p><span class="bilingual"><span lang="en">Rotation accuracy within 10° rose from 48.2% to 77.3% on 353 instances with simulated hand occlusion and held at 97.5% on 2,686 unobstructed synthetic test instances.</span><span lang="zh-CN">在 353 个模拟手部遮挡的样本中，旋转误差不超过 10° 的比例从 48.2% 提升至 77.3%，在 2,686 个无遮挡合成测试样本中保持在 97.5%。</span></span></p>
     </article>
     <article><span aria-hidden="true" class="mark ml" style="--size:32px"><img alt="" src="marks/mld.png"></span>
       <div class="line"><h3><span class="bilingual"><span lang="en">Machine Learning Researcher</span><span lang="zh-CN">机器学习研究</span></span></h3><span class="date"><span class="bilingual"><span lang="en">May – Dec 2025</span><span lang="zh-CN">2025 年 5 月至 12 月</span></span><span class="place"><span class="bilingual"><span lang="en">Pittsburgh, PA</span><span lang="zh-CN">匹兹堡</span></span></span></span></div>
       <p class="meta"><span class="bilingual"><span lang="en">Machine Learning Department, CMU</span><span lang="zh-CN">卡内基梅隆大学机器学习系</span></span></p>
       <p><span class="bilingual"><span lang="en">Co-developed Medical Deep Research, an open-source system of language model agents for clinical research. Built retrieval pipelines that connect PubMed, PubMed Central and other medical resources to ground answers in published evidence.</span><span lang="zh-CN">参与开发面向临床研究的开源大语言模型智能体系统 Medical Deep Research，搭建检索增强生成流程，整合 PubMed、PubMed Central 等医学资源，为模型推理提供文献依据。</span></span></p>
-      <p><a lang="en" href="https://openreview.net/pdf?id=nkt0fG4Y4X">Demo: Orchestrating Large Language Model Agents and Resources for Medical Deep Research</a></p>
+      <p lang="en">Demo: Orchestrating Large Language Model Agents and Resources for Medical Deep Research</p>
+      <p class="resources"><a href="https://openreview.net/pdf?id=nkt0fG4Y4X" target="_blank" rel="noopener noreferrer"><span class="bilingual"><span lang="en">Paper</span><span lang="zh-CN">论文</span></span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a></p>
     </article>
     <article><span aria-hidden="true" class="mark gt" style="--size:22px"><img alt="" class="day" src="marks/golden.svg"></span>
       <div class="line"><h3><span class="bilingual"><span lang="en">Data Analysis Intern</span><span lang="zh-CN">数据分析实习生</span></span></h3><span class="date"><span class="bilingual"><span lang="en">Jul – Aug 2024</span><span lang="zh-CN">2024 年 7 月至 8 月</span></span><span class="place"><span class="bilingual"><span lang="en">Nanjing, China</span><span lang="zh-CN">南京</span></span></span></span></div>
@@ -240,8 +265,8 @@ html[data-theme=dark] .rex .day{display:none}html[data-theme=dark] .rex .night{d
   <section>
     <h2><span class="bilingual"><span lang="en">Projects</span><span lang="zh-CN">项目</span></span></h2>
     <article><span aria-hidden="true" class="mark rex" style="--size:26px"><img alt="" class="day" src="marks/rex-light.svg"><img alt="" class="night" src="marks/rex-dark.svg"></span>
-      <div class="line"><h3><a href="https://re-x.ai"><span class="bilingual"><span lang="en">ReX</span><span lang="zh-CN">ReX</span></span></a></h3><span class="date"><span class="bilingual"><span lang="en">Summer 2026 – Present</span><span lang="zh-CN">2026 年夏至今</span></span></span></div>
-      <p class="meta"><span class="bilingual"><span lang="en">Co-founder &amp; Technical Lead</span><span lang="zh-CN">联合创始人兼技术负责人</span></span></p><p><span class="bilingual"><span lang="en">Buildings as Code for AI Agents</span><span lang="zh-CN">面向 AI 智能体的建筑代码</span></span></p>
+      <div class="line"><h3><a target="_blank" rel="noopener noreferrer" href="https://re-x.ai"><span class="bilingual"><span lang="en">ReX</span><span lang="zh-CN">ReX</span></span></a> <span class="subtitle"><span class="bilingual"><span lang="en">Buildings as Code for AI Agents</span><span lang="zh-CN">面向 AI 智能体的建筑代码</span></span></span></h3><span class="date"><span class="bilingual"><span lang="en">Summer 2026 – Present</span><span lang="zh-CN">2026 年夏至今</span></span></span></div>
+      <p class="meta"><span class="bilingual"><span lang="en">Co-founder &amp; Technical Lead</span><span lang="zh-CN">联合创始人兼技术负责人</span></span></p>
       <p><span class="bilingual"><span lang="en">Designed a typed, declarative language that lets agents edit buildings as programs. The compiler verifies edits, supporting dataset generation for training architectural design agents.</span><span lang="zh-CN">设计带类型的声明式建筑语言，让智能体以编辑程序的方式修改建筑模型，并通过编译器验证修改结果，为训练建筑设计智能体生成数据。</span></span></p>
       <p><span class="bilingual"><span lang="en">Released a desktop BIM preview with parametric modeling, drawings, schedules and Revit export. Demonstrated agents generating buildings with 10,000–25,000 compiled objects from detailed specifications.</span><span lang="zh-CN">发布桌面端 BIM 预览版，支持参数化建模、图纸、明细表和 Revit 导出。演示了智能体根据详细设计要求生成建筑模型，编译后包含 1 万至 2.5 万个对象。</span></span></p>
     </article>
@@ -249,7 +274,7 @@ html[data-theme=dark] .rex .day{display:none}html[data-theme=dark] .rex .night{d
       <div class="line"><h3><span class="bilingual"><span lang="en">Reinforcement Learning for WAM-Based Manipulation</span><span lang="zh-CN">基于世界动作模型的机器人操作强化学习</span></span></h3><span class="date"><span class="bilingual"><span lang="en">Fall 2026 – Present</span><span lang="zh-CN">2026 年秋至今</span></span></span></div>
       
       <p><span class="bilingual"><span lang="en">Adapting world-action models to LEGO disassembly, cloth folding and cup stacking on real robots through offline-to-online reinforcement learning. Comparing filtered behavior cloning, goal-conditioned RL and residual RL using task success and action error given ground-truth video.</span><span lang="zh-CN">通过从离线到在线的强化学习，让世界动作模型适应真机上的乐高拆解、叠衣和叠杯任务。比较筛选式行为克隆、目标条件强化学习和残差强化学习，结合任务成功率与给定真实视频时的动作误差分析失败原因。</span></span></p>
-      <p><a href="https://www.youtube.com/watch?v=D-xrftT64p4"><span class="bilingual"><span lang="en">Watch video</span><span lang="zh-CN">观看视频</span></span></a></p>
+      <p class="resources"><a href="https://www.youtube.com/watch?v=D-xrftT64p4" target="_blank" rel="noopener noreferrer"><span class="bilingual"><span lang="en">Video</span><span lang="zh-CN">视频</span></span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a></p>
     </article>
     <article>
       <div class="line"><h3><span class="bilingual"><span lang="en">Vision-Based Domino Recognition and Mapping</span><span lang="zh-CN">基于视觉的多米诺骨牌识别与建图</span></span></h3><span class="date"><span class="bilingual"><span lang="en">Spring 2026</span><span lang="zh-CN">2026 年春</span></span></span></div>
@@ -282,21 +307,7 @@ html[data-theme=dark] .rex .day{display:none}html[data-theme=dark] .rex .night{d
     <p>Python (PyTorch, NumPy), C, Standard ML, JavaScript, <span class="bilingual"><span lang="en">Assembly</span><span lang="zh-CN">汇编语言</span></span></p>
   </section>
   </main>
-  <footer>
-    <button class="language" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="17" height="10" rx="2.2"/><path d="M12 2.25v19.5"/></svg><span>EN</span></button>
-    <label class="appearance" hidden>
-      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <g class="system"><rect x="2" y="4" width="20" height="13.5" rx="2"/><path d="M12 17.5V21M8 21h8"/></g>
-        <g class="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
-        <g class="dark"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></g>
-      </svg>
-      <select aria-label="Appearance" title="Appearance">
-        <option data-zh="浅色" value="light">Light</option>
-        <option data-zh="深色" value="dark">Dark</option>
-        <option data-zh="跟随系统" value="system" selected>System</option>
-      </select>
-    </label>
-  </footer>
+  
   <script>
     const root = document.documentElement;
     const picker = document.querySelector('.appearance select');
