@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Hengjin Zhu</title>
   <style>
     body {
@@ -54,6 +55,12 @@
     nav a:active { background: #dfdfdc; }
     nav a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     nav svg { flex: none; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #121212; color: #e5e5e5; }
+      nav a { background: #282828; color: #e5e5e5; }
+      nav a:hover { background: #353535; }
+      nav a:active { background: #404040; }
+    }
     @media (max-width: 540px) {
       nav { gap: 6px; }
       nav a { min-height: 44px; padding: 0 8px; gap: 5px; }
