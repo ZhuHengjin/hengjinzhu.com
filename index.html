@@ -130,8 +130,14 @@
     [data-theme="light"] .appearance .light,
     [data-theme="dark"] .appearance .dark { display: inline; }
     @media (max-width: 540px) {
-      nav { gap: 6px; }
-      nav a { min-height: 44px; padding: 0 8px; gap: 5px; }
+      nav { gap: 12px 6px; }
+      nav a { position: relative; padding: 0 8px; gap: 5px; }
+      /* Extend the 32px button's hit area without changing its painted size. */
+      nav a::after {
+        content: "";
+        position: absolute;
+        inset: -6px 0;
+      }
     }
   </style>
 </head>
