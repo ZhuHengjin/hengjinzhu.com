@@ -83,12 +83,8 @@
     }
     nav { letter-spacing: normal; }
     html:lang(zh) h1 { letter-spacing: .02em; }
-    /* Both languages contribute to sizing, only one is visible. */
-    .bilingual { display: grid; }
-    .bilingual > * { grid-area: 1 / 1; }
-    nav .bilingual { text-align: center; }
     html[lang="en"] .bilingual > [lang="zh-CN"],
-    html[lang="zh-CN"] .bilingual > [lang="en"] { visibility: hidden; }
+    html[lang="zh-CN"] .bilingual > [lang="en"] { display: none; }
     p[lang="zh-CN"] { line-height: 1.8; letter-spacing: normal; }
     @media (min-width: 624px) and (max-width: 659px) {
       p[lang="zh-CN"] { font-size: 16px; }
@@ -137,7 +133,6 @@
       nav { gap: 6px; }
       nav a { min-height: 44px; padding: 0 8px; gap: 5px; }
     }
-    @media (max-width: 374px) { nav a { flex: 1; } nav a:last-child { flex-basis: 100%; } }
   </style>
 </head>
 <body>
