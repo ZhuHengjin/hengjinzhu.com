@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+  <title>Hengjin Zhu · Resume</title>
+  <script>
+    try {
+      const saved = localStorage.getItem('appearance');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      background: var(--paper, white);
+      color: var(--ink, #202020);
+      font: 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      letter-spacing: -.01em;
+    }
+    main {
+      width: 100%;
+      box-sizing: border-box;
+      max-width: 682px;
+      margin: clamp(64px, 14vh, 144px) auto 24px;
+      padding: 0 24px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 600;
+      letter-spacing: -.035em;
+    }
+    p { margin: 0; text-wrap: pretty; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+    nav a {
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--button, #f3f3f2);
+      color: var(--ink, #282827);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background-color .15s;
+    }
+    nav a:hover { background: var(--hover, #e9e9e7); }
+    nav a:active { background: var(--pressed, #dfdfdc); }
+    nav a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    nav svg { flex: none; }
+    :root[data-theme="dark"] {
+      --github: #f0f6fc; --linkedin: #469fee;      --paper: #121212; --ink: #e5e5e5; --button: #282828;
+      --hover: #353535; --pressed: #404040;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --github: #f0f6fc; --linkedin: #469fee;        --paper: #121212; --ink: #e5e5e5; --button: #282828;
+        --hover: #353535; --pressed: #404040;
+      }
+    }
+    nav { letter-spacing: normal; }
+    html:lang(zh) h1 { letter-spacing: .02em; }
+    html[lang="en"] .bilingual > [lang="zh-CN"],
+    html[lang="zh-CN"] .bilingual > [lang="en"] { display: none; }
+    p[lang="zh-CN"] { line-height: 1.8; letter-spacing: normal; }
+    @media (min-width: 624px) and (max-width: 659px) {
+      p[lang="zh-CN"] { font-size: 16px; }
+    }
+    .language {
+      border: 0;
+      padding: 0;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+      font: 600 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      opacity: .52;
+    }
+    .language[lang="zh-CN"] { font-size: 15px; font-weight: 500; }
+    .appearance:not([hidden]), .language:not([hidden]) {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+    }
+    footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: flex-end;
+      padding: 0 calc(12px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) 0;
+    }
+    footer select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .appearance svg { opacity: .52; pointer-events: none; }
+    .language:hover, .language:focus-visible, .appearance:hover svg, .appearance:focus-within svg { opacity: 1; }
+    .language:focus-visible, .appearance:focus-within { outline: 1px solid currentColor; outline-offset: -5px; }
+    .appearance svg > g { display: none; }
+    :root:not([data-theme]) .appearance .system,
+    [data-theme="light"] .appearance .light,
+    [data-theme="dark"] .appearance .dark { display: inline; }
+    main { max-width: 748px; margin: clamp(28px, 6vh, 68px) auto 36px; font-size: 15px; }
+    a { color: inherit; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 32%, transparent); }
+    a:hover { text-decoration-color: currentColor; }
+    nav { align-items: center; justify-content: space-between; margin: 0 0 32px; }
+    nav .back { background: transparent; padding-left: 0; color: inherit; }
+    nav .back:hover { color: inherit; }
+    body {
+      --rule: color-mix(in srgb, currentColor 15%, transparent);
+    }
+    nav .back, .meta, .date, .links, h2 { color: inherit; opacity: .73; }
+    nav .back:hover, .links:hover { opacity: 1; }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    .links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+    .links a { text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+    section { margin-top: 36px; }
+    h2 {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: .095em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 8px;
+      margin: 0 0 17px;
+    }
+    article + article { margin-top: 26px; }
+    .line { display: flex; align-items: baseline; gap: 6px 20px; justify-content: space-between; }
+    h3 { font-size: 17px; font-weight: 600; line-height: 1.4; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+    .date { flex: none; white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .meta { font-size: 14px; margin-top: 2px; }
+    article p:not(.meta) { margin-top: 8px; }
+    article p:not(.meta) { opacity: .92; }
+    html:lang(zh) main { letter-spacing: normal; line-height: 1.8; }
+    html:lang(zh) h2 { font-size: 14px; letter-spacing: .05em; }
+    html:lang(zh) h3 { letter-spacing: 0; }
+    @media (max-width: 620px) {
+      .line { flex-direction: column; gap: 2px; }
+      .links { column-gap: 12px; }
+      nav { margin-bottom: 24px; }
+      section { margin-top: 30px; }
+      h1 { font-size: 26px; }
+    }
+    @media print {
+      nav, footer { display: none; }
+      main { margin: 0; padding: 0; max-width: none; }
+      body { background: white; color: black; }
+      article { break-inside: avoid; }
+      h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Resume">
+      <a class="back" href="/"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-zh="主页">Home</span></a>
+      <a href="Hengjin-Zhu-CV.pdf" download="Hengjin-Zhu-CV.pdf"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-zh="下载 PDF">Download PDF</span></a>
+    </nav>
+    <header>
+      <h1 data-zh="朱恒进">Hengjin Zhu</h1>
+      <div class="links">
+        <a href="mailto:hengjinz@cs.cmu.edu">hengjinz@cs.cmu.edu</a>
+        <a href="https://github.com/ZhuHengjin">GitHub</a>
+        <a href="https://www.linkedin.com/in/hengjinzhu" data-zh="领英">LinkedIn</a>
+      </div>
+    </header>
+
+  <section>
+    <h2><span class="bilingual"><span lang="en">Education</span><span lang="zh-CN">教育背景</span></span></h2>
+    <article>
+      <div class="line"><h3><span class="bilingual"><span lang="en">Carnegie Mellon University</span><span lang="zh-CN">卡内基梅隆大学</span></span></h3><span class="date"><span class="bilingual"><span lang="en">Expected May 2027</span><span lang="zh-CN">预计 2027 年 5 月毕业</span></span></span></div>
+      <p class="meta"><span class="bilingual"><span lang="en">School of Computer Science · Pittsburgh, PA</span><span lang="zh-CN">计算机科学学院 · 匹兹堡</span></span></p>
+      <p><span class="bilingual"><span lang="en">B.S. in Artificial Intelligence · Minor in Architecture · GPA 3.82/4.0</span><span lang="zh-CN">人工智能理学学士 · 辅修建筑学 · GPA 3.82/4.0</span></span></p>
+      <p><span class="bilingual"><span lang="en">Coursework includes deep reinforcement learning and control, computer vision, robotics, deep learning, algorithms, computer systems, probability and statistics, and engineering physics.</span><span lang="zh-CN">主要课程包括深度强化学习与控制、计算机视觉、机器人学、深度学习、算法、计算机系统、概率与统计及工程物理。</span></span></p>
+    </article>
+  </section>
+
+  <section>
+    <h2><span class="bilingual"><span lang="en">Experience</span><span lang="zh-CN">研究与实习经历</span></span></h2>
+    <article>
+      <div class="line"><h3><span class="bilingual"><span lang="en">Robotics Researcher</span><span lang="zh-CN">机器人研究</span></span></h3><span class="date"><span class="bilingual"><span lang="en">May 2026 – Present</span><span lang="zh-CN">2026 年 5 月至今</span></span></span></div>
+      <p class="meta"><span class="bilingual"><span lang="en">Intelligent Control Lab, CMU Robotics Institute · Pittsburgh, PA</span><span lang="zh-CN">卡内基梅隆大学机器人研究所 · 智能控制实验室 · 匹兹堡</span></span></p>
+      <p><span class="bilingual"><span lang="en">Built simulation environments in Isaac Sim and BrickSim for BrickBench, a robotic LEGO assembly system. Helped collect expert trajectories and train manipulation policies.</span><span lang="zh-CN">为机器人乐高拼装系统 BrickBench 搭建 Isaac Sim 和 BrickSim 仿真环境，参与专家轨迹采集与操作策略训练。</span></span></p>
+      <p><span class="bilingual"><span lang="en">Used intermediate features from CAD-prompted SAM3 to estimate rotation. On synthetic validation images of 104 known CAD models, the share of instances meeting both criteria (mask IoU ≥ 0.7 and rotation error ≤ 10°) rose from 65.9% to 88.5%.</span><span lang="zh-CN">利用以 CAD 模型为提示的 SAM3 中间特征估计旋转角度。在 104 个已知 CAD 模型的合成验证图像上，同时满足掩码 IoU ≥ 0.7 和旋转误差 ≤ 10° 的样本比例从 65.9% 提升至 88.5%。</span></span></p>
+      <p><span class="bilingual"><span lang="en">With simulated hand occlusion, rotation accuracy within 10° rose from 48.2% to 77.3% across 353 instances. It remained at 97.5% on 2,686 unobstructed synthetic test instances.</span><span lang="zh-CN">在 353 个模拟手部遮挡的样本中，旋转误差不超过 10° 的比例从 48.2% 提升至 77.3%，在 2,686 个无遮挡合成测试样本中保持在 97.5%。</span></span></p>
+    </article>
+    <article>
+      <div class="line"><h3><span class="bilingual"><span lang="en">Machine Learning Researcher</span><span lang="zh-CN">机器学习研究</span></span></h3><span class="date"><span class="bilingual"><span lang="en">May – Dec 2025</span><span lang="zh-CN">2025 年 5 月至 12 月</span></span></span></div>
+      <p class="meta"><span class="bilingual"><span lang="en">Machine Learning Department, CMU · Pittsburgh, PA</span><span lang="zh-CN">卡内基梅隆大学机器学习系 · 匹兹堡</span></span></p>
+      <p><span class="bilingual"><span lang="en">Co-developed Medical Deep Research, an open-source system of language model agents for clinical research. Built retrieval pipelines that connect PubMed, PubMed Central and other medical resources to ground answers in published evidence.</span><span lang="zh-CN">参与开发面向临床研究的开源大语言模型智能体系统 Medical Deep Research，搭建检索增强生成流程，整合 PubMed、PubMed Central 等医学资源，为模型推理提供文献依据。</span></span></p>
+      <p><a lang="en" href="https://openreview.net/pdf?id=nkt0fG4Y4X">Demo: Orchestrating Large Language Model Agents and Resources for Medical Deep Research</a></p>
+    </article>
+    <article>
+      <div class="line"><h3><span class="bilingual"><span lang="en">Data Analysis Intern</span><span lang="zh-CN">数据分析实习生</span></span></h3><span class="date"><span class="bilingual"><span lang="en">Jul – Aug 2024</span><span lang="zh-CN">2024 年 7 月至 8 月</span></span></span></div>
+      <p class="meta"><span class="bilingual"><span lang="en">Nanjing Golden Chemical · Nanjing, China</span><span lang="zh-CN">南京古田化工 · 南京</span></span></p>
+      <p><span class="bilingual"><span lang="en">Used Python and pandas to analyze historical sales data and help forecast sales.</span><span lang="zh-CN">使用 Python 和 pandas 分析历史销售数据，协助预测销售额。</span></span></p>
+    </article>
+  </section>
+
+  <section>
+    <h2><span class="bilingual"><span lang="en">Projects</span><span lang="zh-CN">项目</span></span></h2>
+    <article>
+      <div class="line"><h3><a href="https://re-x.ai"><span class="bilingual"><span lang="en">Re-X · Buildings as Code for AI Agents</span><span lang="zh-CN">Re-X · 面向 AI 智能体的建筑代码</span></span></a></h3><span class="date"><span class="bilingual"><span lang="en">Summer 2026 – Present</span><span lang="zh-CN">2026 年夏至今</span></span></span></div>
+      <p class="meta"><span class="bilingual"><span lang="en">Co-founder &amp; Technical Lead</span><span lang="zh-CN">联合创始人兼技术负责人</span></span></p>
+      <p><span class="bilingual"><span lang="en">Designed a typed, declarative language that lets agents edit buildings as programs. The compiler verifies edits, supporting dataset generation for training architectural design agents.</span><span lang="zh-CN">设计带类型的声明式建筑语言，让智能体以编辑程序的方式修改建筑模型，并通过编译器验证修改结果，为训练建筑设计智能体生成数据。</span></span></p>
+      <p><span class="bilingual"><span lang="en">Released a desktop BIM preview with parametric modeling, drawings, schedules and Revit export. Demonstrated agents generating buildings with 10,000–25,000 compiled objects from detailed specifications.</span><span lang="zh-CN">发布桌面端 BIM 预览版，支持参数化建模、图纸、明细表和 Revit 导出。演示了智能体根据详细设计要求生成建筑模型，编译后包含 1 万至 2.5 万个对象。</span></span></p>
+    </article>
+    <article>
+      <div class="line"><h3><span class="bilingual"><span lang="en">Reinforcement Learning for WAM-Based Manipulation</span><span lang="zh-CN">基于世界动作模型的机器人操作强化学习</span></span></h3><span class="date"><span class="bilingual"><span lang="en">Fall 2026 – Present</span><span lang="zh-CN">2026 年秋至今</span></span></span></div>
+      
+      <p><span class="bilingual"><span lang="en">Adapting world-action models to LEGO disassembly, cloth folding and cup stacking on real robots through offline-to-online reinforcement learning. Comparing filtered behavior cloning, goal-conditioned RL and residual RL using task success and action error given ground-truth video.</span><span lang="zh-CN">通过从离线到在线的强化学习，让世界动作模型适应真机上的乐高拆解、叠衣和叠杯任务。比较筛选式行为克隆、目标条件强化学习和残差强化学习，结合任务成功率与给定真实视频时的动作误差分析失败原因。</span></span></p>
+    </article>
+    <article>
+      <div class="line"><h3><span class="bilingual"><span lang="en">Vision-Based Domino Recognition and Mapping</span><span lang="zh-CN">基于视觉的多米诺骨牌识别与建图</span></span></h3><span class="date"><span class="bilingual"><span lang="en">Spring 2026</span><span lang="zh-CN">2026 年春</span></span></span></div>
+      
+      <p><span class="bilingual"><span lang="en">Built an OpenCV and YOLO pipeline to estimate domino poses and count pips. Resolved orientation ambiguity and added tracking and ground-plane localization for obstacle avoidance. The instructor incorporated the code into the course library, vex-aim-tools.</span><span lang="zh-CN">使用 OpenCV 和 YOLO 估计骨牌位姿、识别点数并消除朝向歧义。在机器人地图中加入目标跟踪和地面定位，支持避障规划。代码已被授课教师纳入课程官方工具库 vex-aim-tools。</span></span></p>
+    </article>
+    <article>
+      <div class="line"><h3><span class="bilingual"><span lang="en">Teacher-Guided Contrastive Knowledge Distillation</span><span lang="zh-CN">教师模型引导的对比知识蒸馏</span></span></h3><span class="date"><span class="bilingual"><span lang="en">Fall 2025</span><span lang="zh-CN">2025 年秋</span></span></span></div>
+      
+      <p><span class="bilingual"><span lang="en">Weighted hard negatives in the CRD memory bank by cosine similarity between teacher embeddings using PyTorch and RepDistiller. Peak top-1 accuracy on CIFAR-100 reached 76.01%, up from 75.58% for the reproduced CRD baseline.</span><span lang="zh-CN">使用 PyTorch 和 RepDistiller，根据教师模型特征间的余弦相似度为 CRD 记忆库中的难负样本赋权。CIFAR-100 上的最高 Top-1 准确率为 76.01%，复现的 CRD 基线为 75.58%。</span></span></p>
+    </article>
+  </section>
+
+  <section>
+    <h2><span class="bilingual"><span lang="en">Awards &amp; Honors</span><span lang="zh-CN">荣誉与奖项</span></span></h2>
+    <article>
+      <div class="line"><h3><span class="bilingual"><span lang="en">Dean’s List, High Honors</span><span lang="zh-CN">院长荣誉名单 · 高等荣誉</span></span></h3><span class="date"><span class="bilingual"><span lang="en">2023 – 2026</span><span lang="zh-CN">2023 至 2026 年</span></span></span></div>
+      <p class="meta"><span class="bilingual"><span lang="en">CMU School of Computer Science</span><span lang="zh-CN">卡内基梅隆大学计算机科学学院</span></span></p>
+      <p><span class="bilingual"><span lang="en">Fall 2023, Spring 2025, Fall 2025 and Spring 2026</span><span lang="zh-CN">2023 年秋、2025 年春、2025 年秋、2026 年春</span></span></p>
+    </article>
+    <article>
+      <div class="line"><h3><span class="bilingual"><span lang="en">FIRST Tech Challenge · National First Prize</span><span lang="zh-CN">FIRST Tech Challenge 机器人竞赛 · 全国一等奖</span></span></h3><span class="date"><span class="bilingual"><span lang="en">Spring 2021</span><span lang="zh-CN">2021 年春</span></span></span></div>
+      <p class="meta"><span class="bilingual"><span lang="en">Shanghai, China</span><span lang="zh-CN">上海</span></span></p>
+      
+    </article>
+  </section>
+
+  <section>
+    <h2><span class="bilingual"><span lang="en">Technical Skills</span><span lang="zh-CN">技术技能</span></span></h2>
+    <p>Python (PyTorch, NumPy), C, Standard ML, JavaScript, <span class="bilingual"><span lang="en">Assembly</span><span lang="zh-CN">汇编语言</span></span></p>
+  </section>
+  </main>
+  <footer>
+    <button class="language" type="button" hidden></button>
+    <label class="appearance" hidden>
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <g class="system"><rect x="2" y="4" width="20" height="13.5" rx="2"/><path d="M12 17.5V21M8 21h8"/></g>
+        <g class="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+        <g class="dark"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></g>
+      </svg>
+      <select aria-label="Appearance" title="Appearance">
+        <option data-zh="浅色" value="light">Light</option>
+        <option data-zh="深色" value="dark">Dark</option>
+        <option data-zh="跟随系统" value="system" selected>System</option>
+      </select>
+    </label>
+  </footer>
+  <script>
+    const root = document.documentElement;
+    const picker = document.querySelector('.appearance select');
+    picker.value = root.dataset.theme || 'system';
+    picker.addEventListener('change', () => {
+      if (picker.value === 'system') delete root.dataset.theme;
+      else root.dataset.theme = picker.value;
+      try {
+        if (picker.value === 'system') localStorage.removeItem('appearance');
+        else localStorage.setItem('appearance', picker.value);
+      } catch {}
+    });
+    picker.parentElement.hidden = false;
+
+    const language = document.querySelector('.language');
+    const translations = document.querySelectorAll('[data-zh]');
+    for (const item of translations) item.dataset.en = item.textContent;
+
+    function setLanguage(lang) {
+      const chinese = lang === 'zh-CN';
+      root.lang = lang;
+      for (const item of translations) {
+        item.textContent = chinese ? item.dataset.zh : item.dataset.en;
+      }
+      document.querySelector('nav').setAttribute('aria-label', chinese ? '简历' : 'Resume');
+      picker.title = chinese ? '外观' : 'Appearance';
+      picker.setAttribute('aria-label', picker.title);
+      document.title = document.querySelector('h1').textContent + (chinese ? ' · 简历' : ' · Resume');
+      language.lang = chinese ? 'en' : 'zh-CN';
+      language.textContent = chinese ? 'EN' : '中';
+      language.title = chinese ? 'Switch to English' : '切换到简体中文';
+      language.setAttribute('aria-label', language.title);
+    }
+
+    let initialLanguage = 'en';
+    try {
+      if (localStorage.getItem('language') === 'zh-CN') initialLanguage = 'zh-CN';
+    } catch {}
+    setLanguage(initialLanguage);
+    language.addEventListener('click', () => {
+      setLanguage(language.lang);
+      try { localStorage.setItem('language', root.lang); } catch {}
+    });
+    language.hidden = false;
+  </script>
+</body>
+</html>
