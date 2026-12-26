@@ -133,41 +133,36 @@
     nav { align-items: center; justify-content: space-between; margin: 0 0 32px; }
     nav .back { background: transparent; padding-left: 0; color: inherit; }
     nav .back:hover { color: inherit; }
-    body {
-      --rule: color-mix(in srgb, currentColor 15%, transparent);
-    }
-    nav .back, .meta, .date, .links, h2 { color: inherit; opacity: .73; }
+    nav .back, .meta, .date, .links { color: inherit; opacity: .73; }
     nav .back:hover, .links:hover { opacity: 1; }
     h1 { margin: 0 0 8px; font-size: 30px; }
     .links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
     .links a { text-decoration: none; }
     .links a:hover { text-decoration: underline; }
-    section { margin-top: 36px; }
+    section { margin-top: 46px; }
     h2 {
-      font-size: 12px;
+      margin: 0 0 16px;
+      font-size: 21px;
+      line-height: 1.25;
       font-weight: 600;
-      line-height: 1.5;
-      letter-spacing: .095em;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 8px;
-      margin: 0 0 17px;
+      letter-spacing: -.032em;
     }
     article + article { margin-top: 26px; }
     .line { display: flex; align-items: baseline; gap: 6px 20px; justify-content: space-between; }
-    h3 { font-size: 17px; font-weight: 600; line-height: 1.4; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+    h3 { font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
     .date { flex: none; white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums; }
     .meta { font-size: 14px; margin-top: 2px; }
     article p:not(.meta) { margin-top: 8px; }
     article p:not(.meta) { opacity: .92; }
     html:lang(zh) main { letter-spacing: normal; line-height: 1.8; }
-    html:lang(zh) h2 { font-size: 14px; letter-spacing: .05em; }
+    html:lang(zh) h2 { font-size: 20px; letter-spacing: 0; }
     html:lang(zh) h3 { letter-spacing: 0; }
     @media (max-width: 620px) {
       .line { flex-direction: column; gap: 2px; }
       .links { column-gap: 12px; }
       nav { margin-bottom: 24px; }
-      section { margin-top: 30px; }
+      section { margin-top: 38px; }
+      h2 { font-size: 20px; margin-bottom: 14px; }
       h1 { font-size: 26px; }
     }
     @media print {
@@ -252,7 +247,7 @@
   </section>
 
   <section>
-    <h2><span class="bilingual"><span lang="en">Awards &amp; Honors</span><span lang="zh-CN">荣誉与奖项</span></span></h2>
+    <h2><span class="bilingual"><span lang="en">Awards &amp; honors</span><span lang="zh-CN">荣誉与奖项</span></span></h2>
     <article>
       <div class="line"><h3><span class="bilingual"><span lang="en">Dean’s List, High Honors</span><span lang="zh-CN">院长荣誉名单 · 高等荣誉</span></span></h3><span class="date"><span class="bilingual"><span lang="en">2023 – 2026</span><span lang="zh-CN">2023 至 2026 年</span></span></span></div>
       <p class="meta"><span class="bilingual"><span lang="en">CMU School of Computer Science</span><span lang="zh-CN">卡内基梅隆大学计算机科学学院</span></span></p>
@@ -266,7 +261,7 @@
   </section>
 
   <section>
-    <h2><span class="bilingual"><span lang="en">Technical Skills</span><span lang="zh-CN">技术技能</span></span></h2>
+    <h2><span class="bilingual"><span lang="en">Technical skills</span><span lang="zh-CN">技术技能</span></span></h2>
     <p>Python (PyTorch, NumPy), C, Standard ML, JavaScript, <span class="bilingual"><span lang="en">Assembly</span><span lang="zh-CN">汇编语言</span></span></p>
   </section>
   </main>
