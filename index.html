@@ -83,7 +83,15 @@
     }
     html:lang(zh) nav { letter-spacing: normal; }
     html:lang(zh) h1 { letter-spacing: .02em; }
-    html:lang(zh) main > p:first-of-type { text-wrap: balance; line-height: 1.8; letter-spacing: normal; }
+    html:lang(zh) main { max-width: 682px; }
+    html:lang(zh) main > p:first-of-type {
+      text-wrap: pretty;
+      line-height: 1.8;
+      letter-spacing: normal;
+    }
+    @media (min-width: 624px) and (max-width: 659px) {
+      html:lang(zh) main > p:first-of-type { font-size: 16px; }
+    }
     .appearance:not([hidden]), .language:not([hidden]) {
       position: relative;
       display: grid;
