@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
-  <title>Hengjin Zhu</title>
+  <title>Hengjin (Henry) Zhu</title>
   <script>
     try {
       const saved = localStorage.getItem('appearance');
@@ -81,6 +81,7 @@
       }
     }
     nav { letter-spacing: normal; }
+    h1 .nickname { font-weight: 400; }
     html:lang(zh) h1 { letter-spacing: .02em; }
     html[lang="en"] .bilingual > [lang="zh-CN"],
     html[lang="zh-CN"] .bilingual > [lang="en"] { display: none; }
@@ -162,9 +163,9 @@
     </label>
   </header>
   <main>
-    <h1 data-zh="朱恒进">Hengjin Zhu</h1>
+    <h1 class="bilingual"><span lang="en">Hengjin <span class="nickname">(Henry)</span> Zhu</span><span lang="zh-CN">朱恒进</span></h1>
     <div class="bilingual">
-      <p lang="en">I’m Henry, an undergraduate studying artificial intelligence at Carnegie Mellon University. My research focuses on how robots learn to perceive and manipulate objects.</p>
+      <p lang="en">I’m an undergraduate studying artificial intelligence at Carnegie Mellon University. My research focuses on how robots learn to perceive and manipulate objects.</p>
       <p lang="zh-CN">我目前就读于卡内基梅隆大学计算机科学学院，主修人工智能。我的研究兴趣集中在机器人感知与操作，尤其关注机器人如何通过学习理解物理世界，并与之交互。</p>
     </div>
     <nav aria-label="Profiles">
@@ -207,7 +208,7 @@
       document.querySelector('nav').setAttribute('aria-label', chinese ? '个人链接' : 'Profiles');
       picker.title = chinese ? '外观' : 'Appearance';
       picker.setAttribute('aria-label', picker.title);
-      document.title = document.querySelector('h1').textContent;
+      document.title = document.querySelector(`h1 > [lang="${root.lang}"]`).textContent;
       language.lang = chinese ? 'en' : 'zh-CN';
       language.title = chinese ? 'Switch to English' : '切换到简体中文';
       language.setAttribute('aria-label', language.title);
