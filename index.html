@@ -29,7 +29,7 @@
     main {
       width: 100%;
       box-sizing: border-box;
-      max-width: 628px;
+      max-width: 682px;
       margin: clamp(64px, 14vh, 144px) auto 24px;
       padding: 0 24px;
     }
@@ -81,17 +81,28 @@
         --hover: #353535; --pressed: #404040;
       }
     }
-    html:lang(zh) nav { letter-spacing: normal; }
+    nav { letter-spacing: normal; }
     html:lang(zh) h1 { letter-spacing: .02em; }
-    html:lang(zh) main { max-width: 682px; }
-    html:lang(zh) main > p:first-of-type {
-      text-wrap: pretty;
-      line-height: 1.8;
-      letter-spacing: normal;
-    }
+    /* Both languages contribute to sizing, only one is visible. */
+    .bilingual { display: grid; }
+    .bilingual > * { grid-area: 1 / 1; }
+    nav .bilingual { text-align: center; }
+    html[lang="en"] .bilingual > [lang="zh-CN"],
+    html[lang="zh-CN"] .bilingual > [lang="en"] { visibility: hidden; }
+    p[lang="zh-CN"] { line-height: 1.8; letter-spacing: normal; }
     @media (min-width: 624px) and (max-width: 659px) {
-      html:lang(zh) main > p:first-of-type { font-size: 16px; }
+      p[lang="zh-CN"] { font-size: 16px; }
     }
+    .language {
+      border: 0;
+      padding: 0;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+      font: 600 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      opacity: .52;
+    }
+    .language[lang="zh-CN"] { font-size: 15px; font-weight: 500; }
     .appearance:not([hidden]), .language:not([hidden]) {
       position: relative;
       display: grid;
@@ -115,9 +126,9 @@
       cursor: pointer;
       font-size: 16px;
     }
-    .language svg, .appearance svg { opacity: .52; pointer-events: none; }
-    .language:hover svg, .language:focus-within svg, .appearance:hover svg, .appearance:focus-within svg { opacity: 1; }
-    .language:focus-within, .appearance:focus-within { outline: 1px solid currentColor; outline-offset: -5px; }
+    .appearance svg { opacity: .52; pointer-events: none; }
+    .language:hover, .language:focus-visible, .appearance:hover svg, .appearance:focus-within svg { opacity: 1; }
+    .language:focus-visible, .appearance:focus-within { outline: 1px solid currentColor; outline-offset: -5px; }
     .appearance svg > g { display: none; }
     :root:not([data-theme]) .appearance .system,
     [data-theme="light"] .appearance .light,
@@ -132,26 +143,19 @@
 <body>
   <main>
     <h1 data-zh="朱恒进">Hengjin Zhu</h1>
-    <p data-zh="我目前就读于卡内基梅隆大学计算机科学学院，主修人工智能。我的研究兴趣集中在机器人感知与操作，尤其关注机器人如何通过学习理解物理世界，并与之交互。">I’m Henry, an undergraduate studying artificial intelligence at Carnegie Mellon University. My research focuses on how robots learn to perceive and manipulate objects.</p>
+    <div class="bilingual">
+      <p lang="en">I’m Henry, an undergraduate studying artificial intelligence at Carnegie Mellon University. My research focuses on how robots learn to perceive and manipulate objects.</p>
+      <p lang="zh-CN">我目前就读于卡内基梅隆大学计算机科学学院，主修人工智能。我的研究兴趣集中在机器人感知与操作，尤其关注机器人如何通过学习理解物理世界，并与之交互。</p>
+    </div>
     <p class="contact"><a href="mailto:hengjinz@cs.cmu.edu">hengjinz@cs.cmu.edu</a></p>
     <nav aria-label="Profiles">
       <a href="https://github.com/ZhuHengjin"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.78-.25.78-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.15c0 .3.2.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub</a>
-      <a href="https://www.linkedin.com/in/hengjinzhu"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.5 1.5h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2ZM6.55 4.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM5 9.3v10h3.1v-10Zm5 0v10h3.1v-5c0-1.45.47-2.42 1.86-2.42 1.43 0 1.54 1.22 1.54 2.49v4.93h3.1v-5.54c0-2.66-.53-4.69-3.64-4.69-1.45 0-2.44.79-2.86 1.55h-.04V9.3Z"/></svg><span data-zh="领英">LinkedIn</span></a>
-      <a href="https://scholar.google.com/citations?user=_vjH7lUAAAAJ"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M0 9 12 1l12 8-4.8 4.8a7.7 7.7 0 0 0-14.4 0Z"/><circle cx="12" cy="16.5" r="6.3" fill="currentColor"/></svg><span data-zh="Google 学术">Google Scholar</span></a>
+      <a href="https://www.linkedin.com/in/hengjinzhu"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.5 1.5h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2ZM6.55 4.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM5 9.3v10h3.1v-10Zm5 0v10h3.1v-5c0-1.45.47-2.42 1.86-2.42 1.43 0 1.54 1.22 1.54 2.49v4.93h3.1v-5.54c0-2.66-.53-4.69-3.64-4.69-1.45 0-2.44.79-2.86 1.55h-.04V9.3Z"/></svg><span class="bilingual"><span lang="en">LinkedIn</span><span lang="zh-CN">领英</span></span></a>
+      <a href="https://scholar.google.com/citations?user=_vjH7lUAAAAJ"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M0 9 12 1l12 8-4.8 4.8a7.7 7.7 0 0 0-14.4 0Z"/><circle cx="12" cy="16.5" r="6.3" fill="currentColor"/></svg><span class="bilingual"><span lang="en">Google Scholar</span><span lang="zh-CN">Google 学术</span></span></a>
     </nav>
   </main>
   <footer>
-    <label class="language" hidden>
-      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
-        <circle cx="12" cy="12" r="9.5"/>
-        <ellipse cx="12" cy="12" rx="4.2" ry="9.5"/>
-        <path d="M2.5 12h19"/>
-      </svg>
-      <select aria-label="Language" title="Language">
-        <option value="en" lang="en">English</option>
-        <option value="zh-CN" lang="zh-CN">简体中文</option>
-      </select>
-    </label>
+    <button class="language" type="button" hidden></button>
     <label class="appearance" hidden>
       <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <g class="system"><rect x="2" y="4" width="20" height="13.5" rx="2"/><path d="M12 17.5V21M8 21h8"/></g>
@@ -179,7 +183,7 @@
     });
     picker.parentElement.hidden = false;
 
-    const language = document.querySelector('.language select');
+    const language = document.querySelector('.language');
     const translations = document.querySelectorAll('[data-zh]');
     for (const item of translations) item.dataset.en = item.textContent;
 
@@ -193,8 +197,9 @@
       picker.title = chinese ? '外观' : 'Appearance';
       picker.setAttribute('aria-label', picker.title);
       document.title = document.querySelector('h1').textContent;
-      language.value = lang;
-      language.title = chinese ? '语言' : 'Language';
+      language.lang = chinese ? 'en' : 'zh-CN';
+      language.textContent = chinese ? 'EN' : '中';
+      language.title = chinese ? 'Switch to English' : '切换到简体中文';
       language.setAttribute('aria-label', language.title);
     }
 
@@ -203,11 +208,11 @@
       if (localStorage.getItem('language') === 'zh-CN') initialLanguage = 'zh-CN';
     } catch {}
     setLanguage(initialLanguage);
-    language.addEventListener('change', () => {
-      setLanguage(language.value);
+    language.addEventListener('click', () => {
+      setLanguage(language.lang);
       try { localStorage.setItem('language', root.lang); } catch {}
     });
-    language.parentElement.hidden = false;
+    language.hidden = false;
   </script>
 </body>
 </html>
