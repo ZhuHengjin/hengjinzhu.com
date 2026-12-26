@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020305">
+<meta name="robots" content="noindex">
+<title>Hengjin Zhu — Under development</title>
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center; overflow: hidden;
+  background: #020305; color: #dce4eb;
+}
+@property --x { syntax: '<percentage>'; initial-value: 50%; inherits: true }
+h1 {
+  position: relative; margin: 0;
+  font: 600 min(9.25vw, 26vh, 168px)/1.35 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.067em; white-space: nowrap;
+  animation: sweep 6s ease-in-out infinite, reveal 1s ease-out both;
+}
+span {
+  background:
+    radial-gradient(ellipse 24% 34% at var(--x) 55%, white, #a4f3ff88 35%, transparent),
+    repeating-linear-gradient(transparent 0 1px, #0001 1px 2px),
+    linear-gradient(#fff 14%, #a1acb7 42%, #e3edf2 54%, #989fa6 58%, #52585f 87%);
+  background-clip: text; -webkit-background-clip: text; color: transparent;
+}
+h1::before {
+  content: ""; position: absolute; inset: -70% 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 22% .45% at var(--x) 52%, #fff, #41dfff99 25%, transparent),
+    radial-gradient(ellipse 18% 3% at var(--x) 52%, #21dfff66, transparent),
+    radial-gradient(ellipse 30% 42% at var(--x) 52%, #008fce30, transparent);
+  mix-blend-mode: screen;
+}
+h1::after {
+  content: ""; display: inline-block; margin-left: .105em; width: .17em; height: .17em;
+  background: #62eaff; box-shadow: 0 0 .13em #00ccff, 0 0 .38em #00bbff99;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes sweep { 0%,100% { --x: 50% } 25% { --x: 98% } 75% { --x: 2% } }
+@keyframes pulse { 50% { opacity: .35 } }
+@keyframes reveal { from { opacity: 0; filter: blur(.09em); transform: translateY(.08em) } }
+@media(prefers-reduced-motion: reduce) { h1, h1::after { animation: none } }
+@media(forced-colors: active) { span { color: CanvasText } }
+</style>
+</head>
+<body><main><h1><span>under development</span></h1></main></body>
+</html>
